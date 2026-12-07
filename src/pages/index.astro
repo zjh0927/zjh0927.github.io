@@ -96,6 +96,7 @@ import imgDetDeblurred1 from '../assets/projects/eval1_deblurred3_detection.jpg'
 					<div class="project-sub">
 						<h4>SLAM 定位</h4>
 						<p>基于 FAST-LIO 和 FAST-LIO2 算法，引入 <strong>OctVox 紧凑地图结构</strong>与 <strong>HKNN 启发式 KNN 搜索策略</strong>，在保证 LIO 系统定位精度的前提下减少计算开销，避免在 ARM 平台（Jetson 系列）上抢占过多用于导航和视觉检测的算力。在无回环检测情况下，实现长距离（&gt;100m）定位精度 &lt;15cm。</p>
+						<p>针对室内长走廊环境中沿走廊方向几何结构高度一致、激光雷达观测存在<strong>几何特征退化</strong>（degeneration）的问题，采用 <strong>FAST-LIVO2</strong>（LiDAR-Inertial-Visual Odometry）融合视觉观测为系统补充额外约束，有效抑制退化场景下的定位漂移；同时引入 <strong>LRU（最近最少使用）缓存管理策略</strong>，对图像与点云数据进行淘汰回收，解决长时间运行下的内存膨胀问题。目前系统可连续稳定运行 30 分钟以上，长距离定位精度高，未出现明显漂移与退化现象。</p>
 						<div class="video-wrapper">
 							<iframe
 								src="//player.bilibili.com/player.html?bvid=BV17M3R61Erj&autoplay=0"
@@ -107,7 +108,7 @@ import imgDetDeblurred1 from '../assets/projects/eval1_deblurred3_detection.jpg'
 								loading="lazy"
 							></iframe>
 						</div>
-						<p class="video-caption">FAST-LIO2 长走廊定位</p>
+						<p class="video-caption">FAST-LIVO2 长走廊定位</p>
 					</div>
 
 					<div class="project-sub">
