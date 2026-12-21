@@ -10,9 +10,10 @@ import imgObsReal from '../assets/projects/障碍物识别-实物.jpg';
 import imgLowObsViz from '../assets/projects/低矮可跨域障碍物识别-可视化.png';
 import imgLowObsReal from '../assets/projects/低矮可跨域障碍物识别-实物.jpg';
 import imgTraversable from '../assets/projects/可通行区域可视化.png';
-import imgVoronoiFramework from '../assets/projects/维诺图自主探索导航算法框架.png';
-import imgVoronoiReal from '../assets/projects/实机维诺图探索可视化.png';
-import imgExplorationResult from '../assets/projects/全局探索结果.png';
+import imgExplorationSystem from '../assets/projects/exploration/exploration-system.png';
+import imgTrajectories from '../assets/projects/exploration/exploration-trajectories.png';
+import imgCorridor from '../assets/projects/exploration/b2-corridor.png';
+import imgGarage from '../assets/projects/exploration/underground-garage.png';
 import imgVideoStream from '../assets/projects/多路视频传输可视化.png';
 import imgPortrait from '../assets/projects/zjh证件照.jpg';
 import imgGraduation from '../assets/projects/zjh本科毕业照.jpg';
@@ -23,6 +24,12 @@ import imgDeblurred1 from '../assets/projects/1_deblurred3.jpg';
 import imgDetOrig1 from '../assets/projects/1_detection.jpg';
 import imgDetBlurred1 from '../assets/projects/eval1_blurred3_detection.jpg';
 import imgDetDeblurred1 from '../assets/projects/eval1_deblurred3_detection.jpg';
+
+const explorationVideos = [
+	{ title: '广义维诺图自主探索', bvid: 'BV1AyNJ6kEJx' },
+	{ title: 'B2 实验室走廊自主探索', bvid: 'BV14D4E6NEz9' },
+	{ title: '地下停车场自主探索', bvid: 'BV1tD4E6NELU' },
+];
 ---
 
 <!doctype html>
@@ -138,58 +145,57 @@ import imgDetDeblurred1 from '../assets/projects/eval1_deblurred3_detection.jpg'
 						</div>
 					</div>
 
-					<div class="project-sub">
-						<h4>自主探索</h4>
-						<p>基于 <strong>动态维诺图</strong>并在 Nav2 导航框架上开发自主探索器：实时构建二维栅格地图，并在其上构建动态维诺骨架图，针对 Livox-mid70 小视场角激光雷达优化前沿点和导航点的选取，融合 YOLO 目标检测算法寻找目标物体。成功实现 30m×30m 未知室内环境下的 <strong>物体目标导航</strong>（Object-Goal Nav），预计产出论文一篇。</p>
-						<div class="gallery">
+					<div class="project-sub" id="autonomous-exploration">
+						<h4 class="exploration-heading">
+							自主探索
+							<span>论文已投稿至 <cite lang="en">Industrial Robot</cite></span>
+						</h4>
+						<cite class="exploration-paper" lang="en">Hierarchical autonomous exploration for mobile robots using local generalised Voronoi diagrams and persistent topological memory</cite>
+						<div class="exploration-results">
+							<div>
+								<p><strong>仿真对比</strong>　五种算法在迷宫、走廊和书店三个场景中各运行 10 次。相比四种基线算法，本方法的平均探索耗时缩短 <strong>9.5%–52.2%</strong>，平均行驶距离缩短 <strong>2.0%–40.2%</strong>。</p>
+								<div class="gallery exploration-figures">
+									<figure>
+										<Image src={imgTrajectories} width={1800} quality={90} alt="五种算法在迷宫、走廊和书店的探索轨迹，圆点为起点，方块为终点" />
+										<figcaption>五种算法的单次探索轨迹，最右列为本方法</figcaption>
+									</figure>
+								</div>
+							</div>
+							<div>
+								<p><strong>实机验证</strong>　在没有先验地图的情况下，机器人在两个场地各完成 5 次自主探索。每组图从左到右展示机器人如何探索当前区域、返回先前记录的岔路，再沿新支路继续建图。</p>
+								<div class="gallery exploration-figures">
+									<figure>
+										<Image src={imgCorridor} width={1800} quality={85} alt="B2 实验室走廊的地图与实拍画面，机器人沿环路探索后返回岔路" />
+										<figcaption>B2 实验室走廊 · 平均最终覆盖率 <strong>98.65%</strong></figcaption>
+									</figure>
+									<figure>
+										<Image src={imgGarage} quality={85} alt="地下停车场的地图与实拍画面，机器人沿车道建图后转入新支路" />
+										<figcaption>地下停车场 · 平均最终覆盖率 <strong>98.78%</strong></figcaption>
+									</figure>
+								</div>
+							</div>
+						</div>
+						<div class="exploration-videos">
+							{explorationVideos.map(({ title, bvid }) => (
+								<div>
+									<div class="video-wrapper">
+										<iframe
+											src={`https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=0`}
+											title={title}
+											allowfullscreen
+											loading="lazy"
+										></iframe>
+									</div>
+									<p class="video-caption">{title}</p>
+								</div>
+							))}
+						</div>
+						<div class="gallery exploration-figures">
 							<figure>
-								<Image src={imgVoronoiFramework} alt="维诺图自主探索导航算法框架" />
-								<figcaption>维诺图探索算法框架</figcaption>
-							</figure>
-							<figure>
-								<Image src={imgVoronoiReal} alt="实机维诺图探索可视化" />
-								<figcaption>实机维诺图探索</figcaption>
-							</figure>
-							<figure>
-								<Image src={imgExplorationResult} alt="全局探索结果" />
-								<figcaption>全局探索结果</figcaption>
+								<Image src={imgExplorationSystem} width={1800} quality={90} alt="FAST-LIVO2 和 OctoMap 提供位姿与栅格地图，探索器结合局部广义维诺图与全局拓扑记忆选择目标，由 Nav2 执行导航并反馈状态" />
+								<figcaption>总体系统流程图 · 定位与建图、分层自主探索和 Nav2 导航</figcaption>
 							</figure>
 						</div>
-						<div class="video-wrapper">
-							<iframe
-								src="//player.bilibili.com/player.html?bvid=BV1AyNJ6kEJx&autoplay=0"
-								scrolling="no"
-								border="0"
-								frameborder="no"
-								framespacing="0"
-								allowfullscreen="true"
-								loading="lazy"
-							></iframe>
-						</div>
-						<div class="video-wrapper">
-							<iframe
-								src="//player.bilibili.com/player.html?bvid=BV14D4E6NEz9&autoplay=0"
-								scrolling="no"
-								border="0"
-								frameborder="no"
-								framespacing="0"
-								allowfullscreen="true"
-								loading="lazy"
-							></iframe>
-						</div>
-						<p class="video-caption">B2 实验室走廊自主探索</p>
-						<div class="video-wrapper">
-							<iframe
-								src="//player.bilibili.com/player.html?bvid=BV1tD4E6NELU&autoplay=0"
-								scrolling="no"
-								border="0"
-								frameborder="no"
-								framespacing="0"
-								allowfullscreen="true"
-								loading="lazy"
-							></iframe>
-						</div>
-						<p class="video-caption">地下停车场自主探索</p>
 					</div>
 
 					<div class="project-sub">
@@ -522,6 +528,56 @@ import imgDetDeblurred1 from '../assets/projects/eval1_deblurred3_detection.jpg'
 		font-size: 0.85em;
 		color: rgb(var(--gray));
 		text-align: center;
+	}
+
+	.exploration-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.4em 1em;
+	}
+	.exploration-heading span {
+		font-size: 0.9em;
+		font-weight: 400;
+		color: var(--accent-dark);
+	}
+	.exploration-paper {
+		display: block;
+		margin-top: 0.6em;
+		line-height: 1.4;
+		text-wrap: balance;
+	}
+	.exploration-results,
+	.exploration-videos {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1em;
+	}
+	.exploration-results strong {
+		white-space: nowrap;
+	}
+	.exploration-videos {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-bottom: 0.5em;
+	}
+	.exploration-figures {
+		grid-template-columns: 1fr;
+		margin: 0;
+	}
+	.exploration-figures figure img {
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	.exploration-figures figcaption {
+		color: rgb(var(--gray-dark));
+		font-size: 0.8em;
+	}
+	@media (max-width: 800px) {
+		.exploration-results,
+		.exploration-videos {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	.lightbox {
