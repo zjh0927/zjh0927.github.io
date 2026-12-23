@@ -214,8 +214,11 @@ const explorationVideos = [
 					</div>
 				</div>
 
-				<div class="project-item">
-					<h3>RGBD 无线传输 + 点云重建 + 伪点云语义推理</h3>
+				<div class="project-item" id="rgbd">
+					<h3>
+						RGBD 无线传输 + 点云重建 + 伪点云语义推理
+						<a class="project-source" href="https://github.com/zjh0927/rgbd_udp_utonia_demo" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+					</h3>
 					<p class="project-desc">基于 RGBD 相机实现无线传输方案，在接收端重建三维点云，并将点云渲染为伪点云图像输入视觉语言模型进行语义推理，实现从传感器数据采集、传输到高层语义理解的全流程闭环。</p>
 					<ul>
 						<li>实现 <strong>RGBD 深度图 + 彩色图</strong>的无线实时传输与同步采集</li>
@@ -446,6 +449,13 @@ const explorationVideos = [
 		color: rgb(var(--gray));
 		font-size: 0.85em;
 		font-weight: 400;
+	}
+	.project-source {
+		font-size: 0.85em;
+		font-weight: 400;
+		line-height: 1.8;
+		text-underline-offset: 0.2em;
+		white-space: nowrap;
 	}
 	.project-item ul {
 		margin: 0;
